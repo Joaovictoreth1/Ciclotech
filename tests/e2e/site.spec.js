@@ -63,6 +63,45 @@ test("valida etapas e consulta um manifesto persistido pelo mesmo navegador", as
   await expect(page.locator("#res-name")).toHaveText("Empresa Fictícia");
 });
 
+test("permite voltar, corrigir o rascunho e consultar apenas os dados finais", async ({
+  page,
+}) => {
+  await page.goto("/#manifesto");
+  await completeDraft(page, "Organização Original");
+  const back = page.getByRole("button", { name: "Retornar" });
+  const next = page.getByRole("button", { name: "Avançar" });
+  const name = page.getByLabel("Organização fictícia");
+  const cep = page.getByLabel("CEP de exemplo");
+  const computer = page.getByRole("checkbox", { name: /Computação/ });
+  const mobile = page.getByRole("checkbox", { name: /Mobile/ });
+
+  await back.click();
+  await expect(
+    page.getByRole("heading", { name: "Inventário de Mídias" }),
+  ).toBeFocused();
+  await expect(computer).toBeChecked();
+  await back.click();
+  await expect(name).toHaveValue("Organização Original");
+  await expect(cep).toHaveValue("01310100");
+  await name.fill("Organização Revisada");
+  await cep.fill("04538000");
+  await next.click();
+  await page.getByText("Computação", { exact: true }).click();
+  await page.getByText("Mobile", { exact: true }).click();
+  await expect(computer).not.toBeChecked();
+  await expect(mobile).toBeChecked();
+  await next.click();
+  await page.getByRole("button", { name: "Salvar demonstração" }).click();
+
+  await page
+    .getByRole("dialog", { name: "Manifesto salvo" })
+    .getByRole("button", { name: "Consultar código" })
+    .click();
+  await expect(page.locator("#res-name")).toHaveText("Organização Revisada");
+  await expect(page.locator("#res-cep")).toHaveText("04538-000");
+  await expect(page.locator("#res-items")).toHaveText("Mobile");
+});
+
 test("mantém o código visível após clique duplo ao salvar", async ({
   page,
 }, testInfo) => {
