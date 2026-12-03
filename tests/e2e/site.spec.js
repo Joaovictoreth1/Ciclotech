@@ -117,10 +117,16 @@ test("trata entrada inválida, referência ausente e registros legados", async (
   await expect(page.locator("#tracker-status")).toContainText(
     "Informe um código",
   );
+  await input.fill("CT-A1B2-C3D4-extra");
+  await input.press("Enter");
+  await expect(input).toHaveAttribute("aria-invalid", "true");
   await input.fill("CT-1234-5678");
   await input.press("Enter");
   await expect(page.locator("#tracker-status")).toContainText("não encontrado");
   await input.fill("ct-a1b2-c3d4");
+  await input.press("Enter");
+  await expect(page.locator("#res-name")).toHaveText("Empresa Exemplo");
+  await input.fill("  ct-a1b2-c3d4  ");
   await input.press("Enter");
   await expect(page.locator("#res-name")).toHaveText("Empresa Exemplo");
   await input.fill("CT-1010-2020");
