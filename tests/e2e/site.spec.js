@@ -208,6 +208,22 @@ test("identifica o mapa como ilustrativo", async ({ page }) => {
   ).toHaveCount(1);
 });
 
+test("limpa o cursor personalizado ao perder o foco da janela", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "O cursor personalizado é exclusivo de mouse.");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Abrir painel ESG" }).hover();
+  const body = page.locator("body");
+  await expect(body).toHaveClass(/custom-cursor-active/);
+  await expect(body).toHaveClass(/magnetic-hover/);
+
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+
+  await expect(body).not.toHaveClass(/custom-cursor-active|magnetic-hover/);
+});
+
 test("usa os cabeçalhos de produção e carrega gráficos sob demanda", async ({
   page,
 }) => {
