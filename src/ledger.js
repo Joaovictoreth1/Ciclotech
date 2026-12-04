@@ -127,6 +127,7 @@ export function saveManifest(
     const reference = makeReference();
     if (
       normalizeReference(reference) !== reference ||
+      storage.getItem(prefix + reference) !== null ||
       findManifest(storage, reference)
     ) {
       continue;
