@@ -101,6 +101,16 @@ describe("persistência local", () => {
     );
   });
 
+  it("não sobrescreve uma referência já ocupada por um registro ilegível", () => {
+    const disk = storage([[prefix + reference, "registro ilegível"]]);
+    const available = "CT-ABCD-1234";
+    const candidates = [reference, available];
+    expect(saveManifest(disk, draft, () => candidates.shift()).reference).toBe(
+      available,
+    );
+    expect(disk.getItem(prefix + reference)).toBe("registro ilegível");
+  });
+
   it("propaga bloqueio ou falha de gravação sem anunciar sucesso", () => {
     const disk = storage();
     const blocked = {
