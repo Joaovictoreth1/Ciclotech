@@ -139,6 +139,28 @@ test("trata entrada inválida, referência ausente e registros legados", async (
   await expect(page.getByText("Não executado")).toHaveCount(3);
 });
 
+test("consulta o exemplo mesmo sem acesso ao armazenamento", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get: () => {
+        throw new DOMException("Armazenamento indisponível", "SecurityError");
+      },
+    });
+  });
+  await page.goto("/#ledger");
+  const input = page.getByRole("textbox", { name: "Código de referência" });
+  await input.fill("CT-A1B2-C3D4");
+  await input.press("Enter");
+  await expect(page.locator("#res-name")).toHaveText("Empresa Exemplo");
+  await input.fill("CT-1234-5678");
+  await input.press("Enter");
+  await expect(page.locator("#tracker-status")).toContainText(
+    "Não foi possível consultar o armazenamento",
+  );
+});
+
 test("recupera de falhas de armazenamento e cópia", async ({ page }) => {
   await page.addInitScript(() => {
     const write = Storage.prototype.setItem;

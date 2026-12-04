@@ -1,5 +1,5 @@
 import { byId } from "./dom.js";
-import { findManifest, normalizeReference } from "./ledger.js";
+import { example, findManifest, normalizeReference } from "./ledger.js";
 
 export function initTracker() {
   const input = byId("hash-input", HTMLInputElement);
@@ -27,7 +27,10 @@ export function initTracker() {
     }
 
     try {
-      const result = findManifest(window.localStorage, reference);
+      const result =
+        reference === example.reference
+          ? example
+          : findManifest(window.localStorage, reference);
       if (!result) {
         status.textContent = "Código não encontrado neste navegador.";
         return;
