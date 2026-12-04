@@ -25,6 +25,11 @@ Abra o endereço informado pelo Vite. Para experimentar sem preencher o formulá
 
 ## Verificações
 
+Para validar o fluxo manualmente, preencha um manifesto fictício, guarde o
+código antes de fechar a confirmação e consulte-o após recarregar a página.
+Abra o mesmo endereço e perfil do navegador para reencontrar o registro;
+em outro perfil, use `CT-A1B2-C3D4` para testar a consulta de exemplo.
+
 ```sh
 npm audit --audit-level=low
 npm run lint

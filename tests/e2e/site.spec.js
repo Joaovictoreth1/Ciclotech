@@ -117,10 +117,16 @@ test("trata entrada inválida, referência ausente e registros legados", async (
   await expect(page.locator("#tracker-status")).toContainText(
     "Informe um código",
   );
+  await input.fill("CT-A1B2-C3D4-extra");
+  await input.press("Enter");
+  await expect(input).toHaveAttribute("aria-invalid", "true");
   await input.fill("CT-1234-5678");
   await input.press("Enter");
   await expect(page.locator("#tracker-status")).toContainText("não encontrado");
   await input.fill("ct-a1b2-c3d4");
+  await input.press("Enter");
+  await expect(page.locator("#res-name")).toHaveText("Empresa Exemplo");
+  await input.fill("  ct-a1b2-c3d4  ");
   await input.press("Enter");
   await expect(page.locator("#res-name")).toHaveText("Empresa Exemplo");
   await input.fill("CT-1010-2020");
@@ -206,6 +212,22 @@ test("identifica o mapa como ilustrativo", async ({ page }) => {
       .locator("#nodes")
       .getByText("Visualização ilustrativa", { exact: true }),
   ).toHaveCount(1);
+});
+
+test("limpa o cursor personalizado ao perder o foco da janela", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "O cursor personalizado é exclusivo de mouse.");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Abrir painel ESG" }).hover();
+  const body = page.locator("body");
+  await expect(body).toHaveClass(/custom-cursor-active/);
+  await expect(body).toHaveClass(/magnetic-hover/);
+
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+
+  await expect(body).not.toHaveClass(/custom-cursor-active|magnetic-hover/);
 });
 
 test("usa os cabeçalhos de produção e carrega gráficos sob demanda", async ({

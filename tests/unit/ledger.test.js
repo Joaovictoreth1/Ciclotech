@@ -155,6 +155,9 @@ describe("persistência local", () => {
     { cep: 12 },
     { date: false },
     { date: "inválida" },
+    { date: "31/02/2025" },
+    { date: "29/02/2025" },
+    { date: "01/01/0000" },
     { items: 42 },
     { items: [1] },
     { items: ["Não permitido"] },
@@ -179,5 +182,11 @@ describe("persistência local", () => {
         reference,
       ),
     ).toBeNull();
+  });
+
+  it("preserva o dia 29 de fevereiro em ano bissexto", () => {
+    const disk = storage();
+    saveManifest(disk, draft, () => reference, new Date(2024, 1, 29, 12));
+    expect(findManifest(disk, reference)?.date).toBe("29/02/2024");
   });
 });

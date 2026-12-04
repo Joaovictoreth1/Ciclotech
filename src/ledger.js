@@ -47,6 +47,19 @@ function parse(raw) {
   }
 }
 
+/** @param {string} value */
+function isCalendarDate(value) {
+  const parts = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+  if (!parts) return false;
+  const [, day, month, year] = parts;
+  if (year === "0000") return false;
+  const date = new Date(`${year}-${month}-${day}T00:00:00Z`);
+  return (
+    date.getUTCDate() === Number(day) &&
+    date.getUTCMonth() + 1 === Number(month)
+  );
+}
+
 /** @param {unknown} value @param {string} reference @param {boolean} legacy @returns {Manifest | null} */
 function readManifest(value, reference, legacy) {
   if (!value || typeof value !== "object") return null;
@@ -56,7 +69,7 @@ function readManifest(value, reference, legacy) {
     typeof record.name !== "string" ||
     typeof record.cep !== "string" ||
     typeof record.date !== "string" ||
-    !/^\d{2}\/\d{2}\/\d{4}$/.test(record.date)
+    !isCalendarDate(record.date)
   ) {
     return null;
   }

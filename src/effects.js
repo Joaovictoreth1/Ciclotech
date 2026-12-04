@@ -115,9 +115,16 @@ export function initEffects() {
     },
     { passive: true },
   );
-  document.documentElement.addEventListener("pointerleave", () =>
-    document.body.classList.remove("custom-cursor-active"),
-  );
+  const resetPointer = () => {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    document.body.classList.remove("custom-cursor-active", "magnetic-hover");
+    card.style.removeProperty("transform");
+  };
+  document.documentElement.addEventListener("pointerleave", resetPointer);
+  window.addEventListener("blur", resetPointer);
+  finePointer.addEventListener("change", resetPointer);
+  motion.addEventListener("change", resetPointer);
   scene.addEventListener(
     "pointermove",
     (event) => {
