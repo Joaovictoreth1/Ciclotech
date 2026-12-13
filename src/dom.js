@@ -9,8 +9,14 @@ export function byId(id, type) {
 
 /** @param {HTMLDialogElement} dialog */
 export function initDialog(dialog) {
+  let startedOnBackdrop = false;
+  dialog.addEventListener("pointerdown", (event) => {
+    startedOnBackdrop = event.target === dialog;
+  });
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog && event.detail === 1) dialog.close();
+    if (startedOnBackdrop && event.target === dialog && event.detail === 1) {
+      dialog.close();
+    }
   });
   dialog.addEventListener("close", () => {
     if (!document.querySelector("dialog[open]")) {

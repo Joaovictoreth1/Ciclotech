@@ -268,3 +268,28 @@ test("usa os cabeçalhos de produção e carrega gráficos sob demanda", async (
   await expect(dialog).toBeHidden();
   expect(faults).toEqual([]);
 });
+
+test("closing the ESG panel on its backdrop requires pressing there", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const open = page.getByRole("button", { name: "Abrir painel ESG" });
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "Painel ESG" });
+  const heading = await dialog
+    .getByRole("heading", { name: "Painel ESG" })
+    .boundingBox();
+  expect(heading).not.toBeNull();
+  await page.mouse.move(
+    heading.x + heading.width / 2,
+    heading.y + heading.height / 2,
+  );
+  await page.mouse.down();
+  await page.mouse.move(4, 4);
+  await page.mouse.up();
+  await expect(dialog).toBeVisible();
+
+  await page.mouse.click(4, 4);
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+});
