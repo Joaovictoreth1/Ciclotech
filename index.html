@@ -24,287 +24,79 @@
       </p></noscript
     >
 
-    <!-- Motores Visuais (Cursor + Canvas Network) -->
-    <div id="cursor-dot" class="hidden md:block"></div>
-    <div id="cursor-ring" class="hidden md:block"></div>
-    <canvas id="network-canvas" aria-hidden="true"></canvas>
+    <div id="cursor-dot" class="hidden md:block" aria-hidden="true"></div>
+    <div id="cursor-ring" class="hidden md:block" aria-hidden="true"></div>
 
-    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-      <div
-        class="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] bg-quantum-neon/5 rounded-full mix-blend-screen filter blur-[150px] animate-pulse [animation-duration:8s]"
-      ></div>
-      <div
-        class="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-quantum-cyan/5 rounded-full mix-blend-screen filter blur-[120px] animate-pulse [animation-duration:10s] [animation-direction:reverse]"
-      ></div>
-    </div>
-
-    <!-- Cabeçalho (Header) -->
-    <header
-      class="fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 w-[96%] max-w-6xl rounded-2xl border border-transparent"
-      id="nav-header"
-    >
-      <div class="px-6 h-16 flex items-center justify-between">
-        <a href="#" class="flex items-center gap-4 interactive group">
-          <div class="relative w-10 h-10 flex items-center justify-center">
-            <div
-              class="absolute inset-0 bg-gradient-to-tr from-quantum-neon to-quantum-cyan rounded-xl blur opacity-40 group-hover:opacity-80 transition-opacity duration-500"
-            ></div>
-            <div
-              class="absolute inset-0 bg-black border border-white/10 rounded-xl flex items-center justify-center z-10 shadow-inner group-hover:scale-105 transition-transform duration-300"
-            >
-              <i
-                class="fa-solid fa-infinity text-quantum-neon text-lg"
-                aria-hidden="true"
-              ></i>
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <span
-              class="text-lg font-display font-bold text-white tracking-tight flex items-center gap-2 leading-none"
-            >
-              CicloTech
-              <span
-                class="bg-quantum-neon/10 text-quantum-neon border border-quantum-neon/30 px-1.5 py-0.5 rounded text-[9px] uppercase font-mono font-bold tracking-widest shadow-[0_0_10px_rgba(0,255,163,0.1)]"
-                >Apex v10</span
-              >
-            </span>
-            <span
-              class="text-[9px] text-zinc-500 font-mono tracking-widest uppercase mt-1"
-              >Logística reversa</span
-            >
-          </div>
+    <header class="site-header" id="nav-header">
+      <div class="shell header-inner">
+        <a href="#hero" class="site-brand">
+          <img src="/favicon.svg" width="36" height="36" alt="" />
+          <span>CicloTech <small>OS</small></span>
         </a>
-
-        <nav
-          aria-label="Navegação principal"
-          class="hidden md:flex items-center gap-2 glass-morphism px-2 py-1.5 rounded-full"
-        >
-          <a
-            href="#hero"
-            class="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full transition-all interactive"
-            >Início</a
-          >
-          <a
-            href="#manifesto"
-            class="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full transition-all interactive"
-            >Manifesto</a
-          >
-          <a
-            href="#ledger"
-            class="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full transition-all interactive"
-            >Consulta</a
-          >
-          <a
-            href="#nodes"
-            class="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full transition-all interactive"
-            >Mapa</a
-          >
+        <nav aria-label="Navegação principal" class="section-nav">
+          <a href="#hero" aria-current="location">Início</a>
+          <a href="#manifesto">Manifesto</a>
+          <a href="#ledger">Consulta</a>
+          <a href="#nodes">Mapa</a>
         </nav>
-
-        <div class="flex items-center gap-2 sm:gap-4">
-          <button
-            type="button"
-            aria-label="Abrir painel ESG"
-            data-action="telemetry-open"
-            class="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-quantum-neon px-3 py-2 transition-colors interactive group"
-          >
-            <i
-              class="fa-solid fa-satellite-dish group-hover:animate-pulse"
-              aria-hidden="true"
-            ></i>
-            <span class="hidden sm:inline">[ESG]</span>
-          </button>
-          <a
-            href="#manifesto"
-            class="interactive relative inline-flex h-10 items-center justify-center rounded-xl bg-quantum-neon px-6 text-xs font-bold text-black transition-all hover:bg-white hover:shadow-[0_0_25px_rgba(0,255,163,0.6)] shadow-[0_0_15px_rgba(0,255,163,0.2)]"
-          >
-            Testar
-          </a>
-        </div>
+        <button
+          type="button"
+          aria-label="Abrir painel ESG"
+          data-action="telemetry-open"
+          class="header-esg"
+        >
+          Painel ESG <span aria-hidden="true">↗</span>
+        </button>
       </div>
     </header>
 
-    <main id="main" class="relative z-10">
-      <!-- Hero Section (3D & Tipografia Quântica) -->
-      <section
-        id="hero"
-        class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 min-h-screen flex items-center reveal"
-      >
-        <div class="max-w-7xl mx-auto px-6 relative w-full">
-          <div class="grid lg:grid-cols-2 gap-16 lg:gap-8 items-center">
-            <div class="z-10 relative">
-              <div
-                class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-morphism text-[10px] font-mono tracking-widest mb-8 text-zinc-300 border-quantum-neon/30"
+    <main id="main">
+      <section id="hero" class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="index-label">
+              <span>00</span> Laboratório de economia circular
+            </p>
+            <h1>Logística<br /><em>reversa.</em></h1>
+            <p class="hero-description">
+              Explore uma simulação de logística reversa de ativos eletrônicos e
+              economia circular. Não há agendamento, envio de dados ou
+              sanitização de dispositivos.
+            </p>
+            <div class="hero-actions">
+              <a href="#manifesto" class="action action-primary"
+                >Simular coleta <span aria-hidden="true">↗</span></a
               >
-                <div class="relative flex h-2 w-2">
-                  <span
-                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-quantum-neon opacity-75"
-                  ></span>
-                  <span
-                    class="relative inline-flex rounded-full h-2 w-2 bg-quantum-neon shadow-[0_0_8px_#00ffa3]"
-                  ></span>
-                </div>
-                Demonstração local
-              </div>
-
-              <h1
-                class="text-5xl lg:text-7xl font-display font-bold text-white leading-[1.05] mb-8 tracking-tighter"
-              >
-                Logística <br />
-                <span
-                  class="text-gradient drop-shadow-[0_0_40px_rgba(0,255,163,0.25)]"
-                  >Reversa.</span
-                >
-              </h1>
-
-              <p
-                class="text-lg text-zinc-400 mb-12 max-w-xl leading-relaxed font-light"
-              >
-                Explore uma simulação de logística reversa de ativos eletrônicos
-                e economia circular. Não há agendamento, envio de dados ou
-                sanitização de dispositivos.
-              </p>
-
-              <div class="flex flex-col sm:flex-row gap-5">
-                <a
-                  href="#manifesto"
-                  class="interactive inline-flex justify-center items-center gap-3 px-8 py-4 bg-quantum-neon text-black font-bold rounded-xl hover:bg-white transition-all text-sm shadow-[0_0_20px_rgba(0,255,163,0.4)]"
-                >
-                  Simular coleta
-                  <i
-                    class="fa-solid fa-arrow-right text-xs"
-                    aria-hidden="true"
-                  ></i>
-                </a>
-                <a
-                  href="#ledger"
-                  class="interactive inline-flex justify-center items-center gap-3 px-8 py-4 glass-morphism text-white font-bold rounded-xl hover:bg-white/5 transition-all text-sm hover:border-quantum-neon/50 group"
-                >
-                  Consultar código
-                  <i
-                    class="fa-brands fa-hive text-quantum-neon group-hover:rotate-180 transition-transform duration-700"
-                    aria-hidden="true"
-                  ></i>
-                </a>
-              </div>
+              <a href="#ledger" class="action">Consultar código</a>
             </div>
-
-            <!-- Holographic 3D Terminal -->
-            <div
-              class="relative h-[600px] hidden lg:flex items-center justify-center scene animate-float"
-              id="3d-scene"
-            >
-              <div
-                class="absolute bottom-4 w-[80%] h-12 bg-quantum-neon/20 blur-[40px] rounded-[100%] transform rotateX(75deg) animate-pulse"
-              ></div>
-
-              <div
-                class="card-3d w-full max-w-[500px] glass-morphism rounded-2xl relative overflow-hidden hologram-border shadow-[0_40px_80px_-20px_rgba(0,0,0,1)]"
-                id="3d-card"
-              >
-                <div class="glare" id="3d-glare"></div>
-
-                <!-- Header Bar -->
-                <div
-                  class="h-12 border-b border-white/5 flex items-center px-5 gap-3 bg-black/80 relative z-10"
-                >
-                  <div class="flex gap-2 z-layer-1">
-                    <div
-                      class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]"
-                    ></div>
-                    <div
-                      class="w-3 h-3 rounded-full bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]"
-                    ></div>
-                    <div
-                      class="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]"
-                    ></div>
-                  </div>
-                  <div
-                    class="flex-1 text-center font-mono text-[10px] text-zinc-500 tracking-widest pr-8 z-layer-1"
-                  >
-                    sys_admin@quantum-core:~
-                  </div>
+            <p class="demo-note">
+              Demonstração local · Use apenas dados fictícios
+            </p>
+          </div>
+          <div class="scene" id="diagram-scene">
+            <figure class="schematic card-3d" id="diagram-card">
+              <figcaption>
+                <span>FIG. 01</span> Ciclo dos eletrônicos
+                <span>ILUSTRAÇÃO</span>
+              </figcaption>
+              <img
+                src="/diagram.svg"
+                alt=""
+                width="560"
+                height="320"
+                fetchpriority="high"
+              />
+              <dl class="sample-data">
+                <div>
+                  <dt>Mídias de exemplo</dt>
+                  <dd>3.142</dd>
                 </div>
-
-                <!-- Terminal Content -->
-                <div
-                  class="p-8 font-mono text-sm space-y-8 h-[450px] flex flex-col justify-between bg-gradient-to-b from-quantum-card/50 to-black/80"
-                >
-                  <div
-                    id="terminal-logs"
-                    aria-hidden="true"
-                    class="text-quantum-neon space-y-2 h-[120px] overflow-hidden relative z-layer-2 text-shadow-glow"
-                  >
-                    <div
-                      class="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-black to-transparent z-10"
-                    ></div>
-                  </div>
-
-                  <div class="grid grid-cols-2 gap-5 z-layer-2">
-                    <div
-                      class="bg-black/80 p-5 rounded-xl border border-white/5 shadow-inner relative overflow-hidden group"
-                    >
-                      <div
-                        class="absolute inset-0 bg-gradient-to-r from-transparent via-quantum-neon/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
-                      ></div>
-                      <div
-                        class="text-zinc-500 text-[9px] uppercase tracking-widest mb-2 font-bold"
-                      >
-                        Mídias de exemplo
-                      </div>
-                      <div
-                        class="text-3xl text-white font-display font-bold tracking-tight"
-                      >
-                        3.142
-                      </div>
-                    </div>
-                    <div
-                      class="bg-black/80 p-5 rounded-xl border border-white/5 shadow-inner relative overflow-hidden group"
-                    >
-                      <div
-                        class="absolute inset-0 bg-gradient-to-r from-transparent via-quantum-cyan/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
-                      ></div>
-                      <div
-                        class="text-zinc-500 text-[9px] uppercase tracking-widest mb-2 font-bold"
-                      >
-                        CO₂ evitado (exemplo)
-                      </div>
-                      <div
-                        class="text-3xl text-quantum-cyan font-display font-bold tracking-tight drop-shadow-[0_0_15px_rgba(0,229,255,0.3)]"
-                      >
-                        842,5 t
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    class="pt-2 z-layer-1 bg-black/50 p-4 rounded-xl border border-white/5"
-                  >
-                    <div
-                      class="flex justify-between text-[9px] uppercase tracking-widest mb-3 font-bold"
-                    >
-                      <span class="text-zinc-500"
-                        >Ambiente de demonstração</span
-                      >
-                      <span class="text-quantum-neon flex items-center gap-2"
-                        ><i
-                          class="fa-solid fa-lock text-[10px]"
-                          aria-hidden="true"
-                        ></i>
-                        Local</span
-                      >
-                    </div>
-                    <div
-                      class="h-1.5 w-full bg-black rounded-full overflow-hidden border border-white/10 shadow-inner"
-                    >
-                      <div
-                        class="h-full bg-gradient-to-r from-quantum-cyan to-quantum-neon w-[100%] origin-left animate-[scaleX_1.5s_ease-in-out_infinite_alternate] shadow-[0_0_15px_#00ffa3]"
-                      ></div>
-                    </div>
-                  </div>
+                <div>
+                  <dt>CO₂ evitado (exemplo)</dt>
+                  <dd>842,5 t</dd>
                 </div>
-              </div>
-            </div>
+              </dl>
+            </figure>
           </div>
         </div>
       </section>
@@ -315,7 +107,8 @@
         class="py-24 relative border-t border-white/5 reveal"
       >
         <div class="max-w-4xl mx-auto px-6 relative z-10">
-          <div class="mb-16 text-center">
+          <div class="section-heading mb-16">
+            <p class="index-label"><span>01</span> Operação simulada</p>
             <h2
               class="text-4xl lg:text-5xl font-display font-bold text-white mb-4"
             >
@@ -402,7 +195,7 @@
                         autocomplete="off"
                         aria-describedby="wizard-error"
                         class="w-full input-quantum rounded-xl px-5 py-4 text-sm interactive"
-                        placeholder="Quantum Corp S.A."
+                        placeholder="Empresa Fictícia"
                         required
                       />
                     </div>
@@ -464,33 +257,33 @@
                         value="Computadores"
                         class="sr-only"
                       />
-                      <div
+                      <span
                         class="h-full p-6 bg-zinc-900/50 border border-white/5 rounded-xl flex flex-col transition-all overflow-hidden relative"
                       >
-                        <div
+                        <span
                           class="flex justify-between items-start mb-4 relative z-10"
                         >
                           <i
                             class="fa-solid fa-laptop text-2xl text-zinc-500 transition-colors"
                             aria-hidden="true"
                           ></i>
-                          <div
+                          <span
                             class="w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center bg-transparent transition-all check-icon"
                           >
                             <i
                               class="fa-solid fa-check text-[10px] opacity-0 transition-opacity"
                               aria-hidden="true"
                             ></i>
-                          </div>
-                        </div>
+                          </span>
+                        </span>
                         <span class="font-bold text-white text-sm relative z-10"
                           >Computação</span
                         >
                         <span
                           class="text-[10px] text-zinc-500 mt-1 relative z-10"
-                          >Desktops e Laptops</span
+                          >Computadores de mesa e notebooks</span
                         >
-                      </div>
+                      </span>
                     </label>
                     <label class="relative block interactive">
                       <input
@@ -500,33 +293,33 @@
                         value="Mobile"
                         class="sr-only"
                       />
-                      <div
+                      <span
                         class="h-full p-6 bg-zinc-900/50 border border-white/5 rounded-xl flex flex-col transition-all overflow-hidden relative"
                       >
-                        <div
+                        <span
                           class="flex justify-between items-start mb-4 relative z-10"
                         >
                           <i
                             class="fa-solid fa-mobile-screen text-2xl text-zinc-500 transition-colors"
                             aria-hidden="true"
                           ></i>
-                          <div
+                          <span
                             class="w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center bg-transparent transition-all check-icon"
                           >
                             <i
                               class="fa-solid fa-check text-[10px] opacity-0 transition-opacity"
                               aria-hidden="true"
                             ></i>
-                          </div>
-                        </div>
+                          </span>
+                        </span>
                         <span class="font-bold text-white text-sm relative z-10"
-                          >Mobile</span
+                          >Dispositivos móveis</span
                         >
                         <span
                           class="text-[10px] text-zinc-500 mt-1 relative z-10"
-                          >Smartphones, Tablets</span
+                          >Celulares e tablets</span
                         >
-                      </div>
+                      </span>
                     </label>
                     <label class="relative block interactive">
                       <input
@@ -536,25 +329,25 @@
                         value="Infraestrutura"
                         class="sr-only"
                       />
-                      <div
+                      <span
                         class="h-full p-6 bg-zinc-900/50 border border-white/5 rounded-xl flex flex-col transition-all overflow-hidden relative"
                       >
-                        <div
+                        <span
                           class="flex justify-between items-start mb-4 relative z-10"
                         >
                           <i
                             class="fa-solid fa-network-wired text-2xl text-zinc-500 transition-colors"
                             aria-hidden="true"
                           ></i>
-                          <div
+                          <span
                             class="w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center bg-transparent transition-all check-icon"
                           >
                             <i
                               class="fa-solid fa-check text-[10px] opacity-0 transition-opacity"
                               aria-hidden="true"
                             ></i>
-                          </div>
-                        </div>
+                          </span>
+                        </span>
                         <span class="font-bold text-white text-sm relative z-10"
                           >Infraestrutura</span
                         >
@@ -562,7 +355,7 @@
                           class="text-[10px] text-zinc-500 mt-1 relative z-10"
                           >Servidores, Switches</span
                         >
-                      </div>
+                      </span>
                     </label>
                   </div>
 
@@ -615,7 +408,7 @@
                     <label
                       class="flex items-start gap-5 interactive relative z-10 cursor-pointer"
                     >
-                      <div
+                      <span
                         class="mt-1 relative flex items-center justify-center flex-shrink-0"
                       >
                         <input
@@ -625,7 +418,7 @@
                           aria-describedby="wizard-error"
                           class="peer sr-only"
                         />
-                        <div
+                        <span
                           class="w-6 h-6 border-2 border-zinc-700 rounded bg-black peer-checked:bg-quantum-neon peer-checked:border-quantum-neon transition-all flex items-center justify-center shadow-inner"
                           id="lgpd-checkbox-visual"
                         >
@@ -633,19 +426,19 @@
                             class="fa-solid fa-check text-black text-[12px] opacity-0 peer-checked:opacity-100 transition-opacity"
                             aria-hidden="true"
                           ></i>
-                        </div>
-                      </div>
-                      <div>
-                        <h4 class="text-white font-bold text-sm mb-2">
+                        </span>
+                      </span>
+                      <span>
+                        <span class="block text-white font-bold text-sm mb-2">
                           Ciência da demonstração
-                        </h4>
-                        <p
-                          class="text-sm text-zinc-400 leading-relaxed font-light"
+                        </span>
+                        <span
+                          class="block text-sm text-zinc-400 leading-relaxed font-light"
                         >
                           Entendo que este é um teste local, sem agendamento,
                           envio de dados ou sanitização de equipamentos.
-                        </p>
-                      </div>
+                        </span>
+                      </span>
                     </label>
                   </div>
 
@@ -697,6 +490,7 @@
             class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6"
           >
             <div>
+              <p class="index-label"><span>02</span> Registro local</p>
               <h2 class="text-4xl font-display font-bold text-white mb-3">
                 Consulta de manifesto
               </h2>
@@ -960,69 +754,31 @@
       <section id="nodes" class="py-32 relative border-t border-white/5 reveal">
         <div class="max-w-7xl mx-auto px-6">
           <div class="flex flex-col lg:flex-row gap-12 items-stretch">
-            <!-- HUD MAPA -->
-            <div
-              class="lg:w-2/3 w-full h-[600px] relative rounded-3xl overflow-hidden glass-morphism p-2 order-2 lg:order-1 shadow-2xl"
-            >
-              <!-- Camada de HUD -->
-              <div class="map-hud-container w-full h-full relative">
-                <!-- Retículas Animadas -->
-                <div class="map-hud-corner hud-tl"></div>
-                <div class="map-hud-corner hud-tr"></div>
-                <div class="map-hud-corner hud-bl"></div>
-                <div class="map-hud-corner hud-br"></div>
-
-                <!-- Laser Scanner -->
-                <div class="map-scanline"></div>
-
-                <!-- Google Maps com Filtro "Matrix" -->
-                <iframe
-                  title="Mapa de São Paulo"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d467692.3953624561!2d-46.924941164668596!3d-23.68143466479646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce448183a461d1%3A0x9ba94b08ff335bae!2zU8OjbyBQYXVsbywgU1A!5e0!3m2!1spt-BR!2sbr!4v1790122904527!5m2!1spt-BR!2sbr"
-                  class="w-full h-full rounded-2xl z-0 border-0 pointer-events-auto map-filter"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                >
-                </iframe>
-                <a
-                  href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%A3o+Paulo"
-                  class="absolute top-4 right-4 z-20 bg-black p-2 rounded text-sm text-white"
-                  >Abrir mapa externo</a
-                >
-
-                <!-- Status Overlay -->
-                <div
-                  class="absolute bottom-6 left-6 pointer-events-none z-10 hidden sm:block"
-                >
-                  <div
-                    class="bg-black/80 backdrop-blur-xl border border-white/10 px-5 py-3 rounded-xl flex items-center gap-4 shadow-lg"
-                  >
-                    <div class="relative">
-                      <i
-                        class="fa-solid fa-crosshairs text-quantum-neon animate-spin [animation-duration:3s]"
-                        aria-hidden="true"
-                      ></i>
-                      <div
-                        class="absolute inset-0 bg-quantum-neon/30 blur-md"
-                      ></div>
-                    </div>
-                    <div>
-                      <div
-                        class="text-[10px] font-mono text-white uppercase tracking-widest leading-none"
-                      >
-                        Mapa de São Paulo
-                      </div>
-                      <div class="text-[9px] font-mono text-quantum-cyan mt-1">
-                        Visualização ilustrativa
-                      </div>
-                    </div>
-                  </div>
+            <div class="map-board">
+              <p class="index-label">
+                <span aria-hidden="true">SP</span>
+                <strong>Visualização ilustrativa</strong>
+              </p>
+              <div
+                class="map-viewport"
+                data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d467692.3953624561!2d-46.924941164668596!3d-23.68143466479646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce448183a461d1%3A0x9ba94b08ff335bae!2zU8OjbyBQYXVsbywgU1A!5e0!3m2!1spt-BR!2sbr!4v1790122904527!5m2!1spt-BR!2sbr"
+              >
+                <div class="map-placeholder">
+                  <span aria-hidden="true">✛</span>
+                  <p>Mapa de São Paulo</p>
+                  <button type="button" id="load-map" class="action" hidden>
+                    Carregar mapa do Google
+                  </button>
                 </div>
               </div>
+              <a
+                class="map-external"
+                href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%A3o+Paulo"
+                >Abrir mapa externo <span aria-hidden="true">↗</span></a
+              >
             </div>
 
-            <div class="lg:w-1/3 w-full flex flex-col order-1 lg:order-2">
+            <div class="map-notes">
               <div class="mb-8">
                 <div
                   class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-white/5 text-[10px] font-mono tracking-widest text-zinc-400 mb-4 shadow-inner"
@@ -1031,7 +787,7 @@
                     class="fa-solid fa-satellite text-quantum-cyan"
                     aria-hidden="true"
                   ></i>
-                  SAT-LINK
+                  03 / PONTOS DE EXEMPLO
                 </div>
                 <h2 class="text-4xl font-display font-bold text-white mb-4">
                   Mapa ilustrativo
@@ -1050,9 +806,9 @@
                   class="bg-black p-5 rounded-2xl border border-white/5 transition-all shadow-inner interactive hover:border-quantum-neon/50"
                 >
                   <div class="flex justify-between items-start mb-2">
-                    <h4 class="text-white font-bold text-sm">
+                    <h3 class="text-white font-bold text-sm">
                       Hub Principal Faria Lima
-                    </h4>
+                    </h3>
                     <span
                       class="px-2 py-0.5 rounded text-[8px] uppercase tracking-widest font-bold bg-quantum-neon/10 text-quantum-neon border border-quantum-neon/20"
                       >Exemplo</span
@@ -1063,16 +819,16 @@
                       class="fa-solid fa-location-crosshairs mr-1 text-quantum-cyan"
                       aria-hidden="true"
                     ></i>
-                    LAT: -23.586, LNG: -46.682
+                    Lat.: -23,586 · Long.: -46,682
                   </div>
                 </div>
                 <div
                   class="bg-black p-5 rounded-2xl border border-white/5 transition-all shadow-inner interactive hover:border-quantum-neon/50"
                 >
                   <div class="flex justify-between items-start mb-2">
-                    <h4 class="text-white font-bold text-sm">
+                    <h3 class="text-white font-bold text-sm">
                       Polo USP Butantã
-                    </h4>
+                    </h3>
                     <span
                       class="px-2 py-0.5 rounded text-[8px] uppercase tracking-widest font-bold bg-quantum-neon/10 text-quantum-neon border border-quantum-neon/20"
                       >Exemplo</span
@@ -1083,16 +839,16 @@
                       class="fa-solid fa-location-crosshairs mr-1 text-quantum-cyan"
                       aria-hidden="true"
                     ></i>
-                    LAT: -23.560, LNG: -46.730
+                    Lat.: -23,560 · Long.: -46,730
                   </div>
                 </div>
                 <div
                   class="bg-black p-5 rounded-2xl border border-white/5 transition-all shadow-inner interactive hover:border-quantum-warning/50"
                 >
                   <div class="flex justify-between items-start mb-2">
-                    <h4 class="text-white font-bold text-sm">
+                    <h3 class="text-white font-bold text-sm">
                       Node Paulista Alpha
-                    </h4>
+                    </h3>
                     <span
                       class="px-2 py-0.5 rounded text-[8px] uppercase tracking-widest font-bold bg-quantum-warning/10 text-quantum-warning border border-quantum-warning/20"
                       >Exemplo</span
@@ -1103,7 +859,7 @@
                       class="fa-solid fa-location-crosshairs mr-1 text-quantum-cyan"
                       aria-hidden="true"
                     ></i>
-                    LAT: -23.561, LNG: -46.656
+                    Lat.: -23,561 · Long.: -46,656
                   </div>
                 </div>
               </div>
@@ -1113,39 +869,13 @@
       </section>
     </main>
 
-    <footer class="bg-black border-t border-white/5 py-12 relative z-10 mt-12">
-      <div
-        class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6"
-      >
-        <div
-          class="flex items-center gap-4 opacity-70 hover:opacity-100 transition-opacity interactive"
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="site-brand" href="#hero"
+          ><img src="/favicon.svg" width="36" height="36" alt="" /> CicloTech
+          OS</a
         >
-          <div
-            class="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center border border-white/5 shadow-inner"
-          >
-            <i
-              class="fa-solid fa-infinity text-quantum-neon"
-              aria-hidden="true"
-            ></i>
-          </div>
-          <div>
-            <div class="font-display font-bold text-white text-sm">
-              CicloTech OS
-            </div>
-            <div class="text-[9px] font-mono text-zinc-600 tracking-widest">
-              QUANTUM-MATRIX v10
-            </div>
-          </div>
-        </div>
-        <p
-          class="text-[10px] text-zinc-600 font-mono uppercase tracking-widest flex items-center gap-2"
-        >
-          <i
-            class="fa-solid fa-shield-halved text-zinc-700"
-            aria-hidden="true"
-          ></i>
-          Demonstração de logística reversa
-        </p>
+        <p>Demonstração de logística reversa</p>
       </div>
     </footer>
 
@@ -1295,9 +1025,7 @@
               <div
                 class="text-2xl sm:text-4xl font-display font-bold text-white relative z-10"
               >
-                18,4<span class="text-sm font-sans text-zinc-600 ml-1"
-                  >ton</span
-                >
+                18,4<span class="text-sm font-sans text-zinc-600 ml-1">t</span>
               </div>
             </div>
             <div
@@ -1361,7 +1089,7 @@
               <div
                 class="text-2xl sm:text-4xl font-display font-bold text-white relative z-10"
               >
-                45<span class="text-sm font-sans text-zinc-600 ml-1">inst</span>
+                45
               </div>
             </div>
           </div>
@@ -1369,10 +1097,10 @@
           <p id="chart-status" role="status" class="text-sm text-zinc-300"></p>
           <div class="grid lg:grid-cols-3 lg:h-[400px] gap-6">
             <div
-              class="bg-black p-6 rounded-2xl border border-white/5 flex flex-col lg:col-span-2 shadow-inner"
+              class="min-w-0 bg-black p-6 rounded-2xl border border-white/5 flex flex-col lg:col-span-2 shadow-inner"
             >
               <div class="text-sm font-bold text-white mb-4">
-                Fluxo de Arrecadação (YTD)
+                Arrecadação de maio a outubro
               </div>
               <div class="flex-grow relative w-full h-64 lg:h-full">
                 <canvas
@@ -1383,7 +1111,7 @@
               </div>
             </div>
             <div
-              class="bg-black p-6 rounded-2xl border border-white/5 flex flex-col shadow-inner"
+              class="min-w-0 bg-black p-6 rounded-2xl border border-white/5 flex flex-col shadow-inner"
             >
               <div class="text-sm font-bold text-white mb-4">
                 Distribuição de Mídias
@@ -1394,7 +1122,7 @@
                 <canvas
                   id="chart-doughnut"
                   role="img"
-                  aria-label="Distribuição fictícia: 55% computação, 25% mobile e 20% infraestrutura."
+                  aria-label="Distribuição fictícia: 55% computação, 25% dispositivos móveis e 20% infraestrutura."
                 ></canvas>
               </div>
             </div>

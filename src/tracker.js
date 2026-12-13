@@ -35,7 +35,9 @@ export function initTracker() {
       fields.reference.textContent = result.reference;
       fields.name.textContent = result.name;
       fields.cep.textContent = result.cep;
-      fields.items.textContent = result.items.join(", ");
+      fields.items.textContent = result.items
+        .map((item) => (item === "Mobile" ? "Dispositivos móveis" : item))
+        .join(", ");
       fields.date.textContent = result.date;
       empty.hidden = true;
       output.hidden = false;

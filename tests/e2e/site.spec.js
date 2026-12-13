@@ -206,12 +206,50 @@ test("serve o favicon sem erros no console", async ({ page }) => {
 });
 
 test("identifica o mapa como ilustrativo", async ({ page }) => {
+  const mapRequests = [];
+  page.on("request", (request) => {
+    if (request.url().startsWith("https://www.google.com/maps/embed?")) {
+      mapRequests.push(request.url());
+    }
+  });
   await page.goto("/#nodes");
   await expect(
     page
       .locator("#nodes")
       .getByText("Visualização ilustrativa", { exact: true }),
   ).toHaveCount(1);
+  await expect(page.getByTitle("Mapa de São Paulo")).toHaveCount(0);
+  expect(mapRequests).toHaveLength(0);
+  await page.getByRole("button", { name: "Carregar mapa do Google" }).click();
+  await expect(
+    page
+      .frameLocator('iframe[title="Mapa de São Paulo"]')
+      .getByText("Mapa ilustrativo"),
+  ).toBeVisible();
+  expect(mapRequests).toHaveLength(1);
+});
+
+test("mantém a seção ativa ao navegar pelo cabeçalho ou rolar", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Navegação principal" });
+  await expect(nav.getByRole("link", { name: "Início" })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+  await nav.getByRole("link", { name: "Manifesto" }).click();
+  await expect(nav.getByRole("link", { name: "Manifesto" })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+  await page.locator("#ledger").evaluate((section) => section.scrollIntoView());
+  await expect(nav.getByRole("link", { name: "Consulta" })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+  await expect(nav.locator("[aria-current]")).toHaveCount(1);
 });
 
 test("limpa o cursor personalizado ao perder o foco da janela", async ({
@@ -260,6 +298,11 @@ test("usa os cabeçalhos de produção e carrega gráficos sob demanda", async (
   await expect(
     dialog.getByRole("img", { name: /Arrecadação fictícia/ }),
   ).toBeVisible();
+  const chart = await dialog
+    .getByRole("img", { name: /Arrecadação fictícia/ })
+    .boundingBox();
+  const bounds = await dialog.boundingBox();
+  expect(chart.x + chart.width).toBeLessThanOrEqual(bounds.x + bounds.width);
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
   await open.click();
