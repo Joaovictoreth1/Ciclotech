@@ -14,6 +14,20 @@ export function initNavigation() {
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= threshold) active = index;
     });
+    const atBottom =
+      window.scrollY > 0 &&
+      Math.ceil(window.scrollY + window.innerHeight) >=
+        document.documentElement.scrollHeight;
+    if (atBottom) {
+      const target = sections.findIndex(
+        (section) => "#" + section.id === window.location.hash,
+      );
+      const top = sections[target]?.getBoundingClientRect().top ?? -1;
+      active =
+        target >= 0 && top >= 0 && top < window.innerHeight
+          ? target
+          : sections.length - 1;
+    }
     links.forEach((link, index) => {
       if (index === active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
