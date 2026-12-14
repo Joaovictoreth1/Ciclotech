@@ -43,6 +43,51 @@ async function noOverflow(page) {
   ).toBeLessThanOrEqual(1);
 }
 
+test("mantém palavras e controles do cabeçalho separados a 200%", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 850 });
+  await page.goto("/");
+  await largeText(page);
+  const violations = await page.locator("#nav-header").evaluate((header) => {
+    const controls = [...header.querySelectorAll("a, button")];
+    const problems = [];
+    for (const [index, control] of controls.entries()) {
+      const box = control.getBoundingClientRect();
+      const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        for (const word of node.textContent.matchAll(/[\p{L}\p{N}]+/gu)) {
+          const range = document.createRange();
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          const fragments = [...range.getClientRects()];
+          if (
+            fragments.length !== 1 ||
+            fragments.some(
+              (part) => part.left < box.left - 1 || part.right > box.right + 1,
+            )
+          ) {
+            problems.push(word[0]);
+          }
+        }
+      }
+      for (const other of controls.slice(index + 1)) {
+        const next = other.getBoundingClientRect();
+        if (
+          Math.min(box.right, next.right) - Math.max(box.left, next.left) > 1 &&
+          Math.min(box.bottom, next.bottom) - Math.max(box.top, next.top) > 1
+        ) {
+          problems.push([control.textContent.trim(), other.textContent.trim()]);
+        }
+      }
+    }
+    return problems;
+  });
+  expect(violations).toEqual([]);
+  await noOverflow(page);
+});
+
 async function lookup(page, reference) {
   const form = page.locator("#tracker-form");
   await form.locator("input").fill(reference);

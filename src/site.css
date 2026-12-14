@@ -439,16 +439,22 @@ main section:not(.hero) {
   }
 
   .header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    flex-wrap: wrap;
     gap: 0.35rem 0.5rem;
     padding-top: 0.45rem;
   }
 
   .section-nav {
-    grid-row: 2;
-    grid-column: 1 / -1;
+    order: 1;
+    flex-basis: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
+  }
+
+  .header-inner > .site-brand,
+  .section-nav a,
+  .header-esg {
+    overflow-wrap: normal;
   }
 
   .hero-grid {
@@ -457,10 +463,6 @@ main section:not(.hero) {
 
   .hero h1 {
     font-size: clamp(2rem, 9.4vw, 4.5rem);
-  }
-
-  .section-nav {
-    flex-wrap: wrap;
   }
 
   .header-esg {
@@ -473,8 +475,7 @@ main section:not(.hero) {
     flex-wrap: wrap;
   }
 
-  .schematic figcaption span,
-  .site-brand {
+  .schematic figcaption span {
     overflow-wrap: anywhere;
   }
 
