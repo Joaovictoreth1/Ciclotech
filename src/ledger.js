@@ -16,6 +16,11 @@ export const example = Object.freeze({
 });
 
 /** @param {string} value */
+export function formatCep(value) {
+  return value.trim().replace(/^(\d{5})(\d{3})$/, "$1-$2");
+}
+
+/** @param {string} value */
 export function normalizeReference(value) {
   const reference = value.trim().toUpperCase();
   return /^CT-[0-9A-F]{4}-[0-9A-F]{4}$/.test(reference) ? reference : null;
@@ -82,7 +87,7 @@ function readManifest(value, reference, legacy) {
     return null;
   }
   const name = record.name.trim();
-  const cep = record.cep.trim().replace(/^(\d{5})(\d{3})$/, "$1-$2");
+  const cep = formatCep(record.cep);
   if (validateDraft({ name, cep, items, consent: true })) return null;
   return { reference, name, cep, items, date: record.date };
 }
@@ -134,7 +139,7 @@ export function saveManifest(
     const manifest = {
       reference,
       name: draft.name.trim(),
-      cep: draft.cep.trim().replace(/^(\d{5})(\d{3})$/, "$1-$2"),
+      cep: formatCep(draft.cep),
       items: [...new Set(draft.items)],
       date: new Intl.DateTimeFormat("pt-BR").format(now),
     };
