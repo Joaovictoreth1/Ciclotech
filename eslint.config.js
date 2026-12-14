@@ -33,7 +33,7 @@ export default [
     rules: { "no-console": "error" },
   },
   {
-    files: ["*.config.js", "tests/**/*.js"],
+    files: ["*.config.js", "tests/**/*.js", "sw-template.js"],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ];

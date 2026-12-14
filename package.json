@@ -27,6 +27,7 @@
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@vitest/coverage-v8": "5.1.2",
+    "axe-core": "4.11.1",
     "eslint": "9.39.5",
     "globals": "17.14.0",
     "prettier": "3.10.1",
