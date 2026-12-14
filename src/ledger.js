@@ -6,6 +6,8 @@ const legacyKey = "ciclotech_os_v10";
 /** @typedef {{name: string, cep: string, items: string[], consent: boolean}} Draft */
 /** @typedef {{reference: string, name: string, cep: string, items: string[], date: string}} Manifest */
 /** @typedef {Pick<Storage, 'getItem' | 'setItem'>} Records */
+/** @typedef {Pick<Storage, 'getItem' | 'key' | 'length'>} ReadableRecords */
+/** @typedef {Pick<Storage, 'getItem' | 'removeItem'>} RemovableRecords */
 
 export const example = Object.freeze({
   reference: "CT-A1B2-C3D4",
@@ -147,4 +149,23 @@ export function saveManifest(
     return manifest;
   }
   throw new Error("Não foi possível gerar um código exclusivo.");
+}
+
+/** @param {ReadableRecords} storage @returns {Manifest[]} */
+export function listManifests(storage) {
+  /** @type {Manifest[]} */
+  const manifests = [];
+  for (let index = 0; index < storage.length; index++) {
+    const key = storage.key(index);
+    if (!key || !key.startsWith(prefix)) continue;
+    const reference = normalizeReference(key.slice(prefix.length));
+    if (!reference) continue;
+    const manifest = readManifest(
+      parse(storage.getItem(key)),
+      reference,
+      false,
+    );
+    if (manifest) manifests.push(manifest);
+  }
+  return manifests;
 }
