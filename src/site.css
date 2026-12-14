@@ -21,6 +21,7 @@ body {
   color: var(--muted);
   font-family: system-ui, sans-serif;
   overflow-x: clip;
+  overflow-wrap: anywhere;
 }
 
 :root {
@@ -56,6 +57,63 @@ body {
   justify-content: space-between;
   gap: 1rem;
   min-height: 4rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 0.5rem 1.1rem;
+  flex-wrap: wrap;
+  color: var(--ice);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+#print-manifest[hidden],
+#print-receipt {
+  display: none;
+}
+
+@media print {
+  body:has(.receipt-ready) {
+    background: white;
+    color: black;
+    overflow: visible;
+  }
+
+  body:has(.receipt-ready) > :not(#print-receipt) {
+    display: none;
+  }
+
+  #print-receipt.receipt-ready {
+    display: block;
+    font:
+      11pt/1.5 system-ui,
+      sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  #print-receipt h1 {
+    margin-block: 0.5rem 1.25rem;
+    font-size: 21pt;
+    font-weight: 750;
+  }
+
+  #receipt-fields {
+    margin-bottom: 1.25rem;
+    border-top: 1px solid black;
+  }
+
+  #receipt-fields div {
+    display: grid;
+    grid-template-columns: 14em 1fr;
+    padding: 0.3em 0;
+    border-bottom: 1px solid black;
+    break-inside: avoid;
+  }
+
+  #receipt-fields dt {
+    font-weight: 700;
+  }
 }
 
 .site-brand {
@@ -102,7 +160,8 @@ body {
   display: grid;
   align-items: center;
   padding-block: clamp(2rem, 7vw, 7rem);
-  background: linear-gradient(145deg, #223842, transparent 66%);
+  background:
+    radial-gradient(ellipse at 80% 25%, #263e48, transparent 67%), #111b22;
 }
 
 .hero-grid {
@@ -140,7 +199,7 @@ body {
 .hero h1 {
   margin-bottom: 1.25rem;
   color: var(--paper);
-  font-size: clamp(3.45rem, 7.8vw, 8.25rem);
+  font-size: clamp(2rem, min(12vw, 8.1vw + 0.25rem), 8.25rem);
   line-height: 0.88;
   font-weight: 800;
   letter-spacing: -0.08em;
@@ -216,11 +275,32 @@ body {
   color: var(--ice);
 }
 
+.cycle-preview {
+  position: relative;
+  aspect-ratio: 7 / 4;
+  border-block: 1px solid var(--line);
+}
+
 .schematic img {
   display: block;
   width: 100%;
   height: auto;
-  border-block: 1px solid var(--line);
+}
+
+.cycle-preview [hidden],
+.cycle-tools [hidden],
+.cycle-tools[hidden] {
+  display: none;
+}
+
+.cycle-tools {
+  margin-top: 0.75rem;
+}
+
+.cycle-tools p {
+  margin-top: 0.5rem;
+  color: var(--ice);
+  font-size: 0.875rem;
 }
 
 .sample-data {
@@ -360,7 +440,7 @@ main section:not(.hero) {
 
   .header-inner {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
     gap: 0.35rem 0.5rem;
     padding-top: 0.45rem;
   }
@@ -373,6 +453,61 @@ main section:not(.hero) {
 
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 9.4vw, 4.5rem);
+  }
+
+  .section-nav {
+    flex-wrap: wrap;
+  }
+
+  .header-esg {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .schematic figcaption,
+  .sample-data {
+    flex-wrap: wrap;
+  }
+
+  .schematic figcaption span,
+  .site-brand {
+    overflow-wrap: anywhere;
+  }
+
+  #wizard-form button {
+    max-width: 100%;
+    padding-inline: clamp(0.5rem, 3vw, 1.5rem);
+  }
+
+  #wizard-form button i,
+  .section-heading i {
+    flex-shrink: 0;
+  }
+
+  :is(#manifesto, #ledger, #nodes) > div {
+    padding-inline: var(--gutter);
+  }
+
+  #tracker-form {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  #tracker-form > i {
+    display: none;
+  }
+
+  #hash-input {
+    padding-inline: 0.75rem;
+  }
+
+  #btn-search {
+    position: static;
+    min-height: 2.75rem;
   }
 
   .map-notes {

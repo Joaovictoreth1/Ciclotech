@@ -1,0 +1,108 @@
+.cycle-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 650px;
+  overflow: hidden;
+  container-type: inline-size;
+  background: radial-gradient(ellipse at center, #344c53, #111a20 74%);
+}
+
+.cycle-board {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 86%;
+  height: 63%;
+  transform: rotateX(56deg) rotateZ(-16deg);
+  transform-style: preserve-3d;
+  border: 1px solid #647e83;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 12px, #395256 12px 13px),
+    repeating-linear-gradient(90deg, transparent 0 12px, #395256 12px 13px),
+    #1b2b32;
+  box-shadow: 0 2rem 3rem #090d11;
+}
+
+.cycle-board::before {
+  position: absolute;
+  inset-inline: 10%;
+  top: 50%;
+  border-top: 0.15rem dashed var(--ice);
+  content: "";
+}
+
+.cycle-module {
+  --lift: 3cqi;
+  --edge: #7f9da2;
+  --side: #314a51;
+  --face: #466368;
+  position: relative;
+  width: 21%;
+  aspect-ratio: 1.15;
+  transform-style: preserve-3d;
+  transition: transform 320ms ease;
+}
+
+.cycle-module.sorting {
+  --lift: 5cqi;
+}
+.cycle-module.destination {
+  --lift: 7cqi;
+}
+
+.cycle-active {
+  --edge: #ffcbab;
+  --side: #844f36;
+  --face: #ac7254;
+  transform: translateZ(2cqi);
+}
+
+.cycle-face {
+  position: absolute;
+  display: block;
+  border: 1px solid var(--edge);
+  background-color: var(--side);
+}
+
+.cycle-face.top {
+  inset: 0;
+  transform: translateZ(var(--lift));
+  background: repeating-linear-gradient(
+    90deg,
+    var(--face) 0 10%,
+    var(--side) 10% 13%
+  );
+}
+
+.cycle-face.front,
+.cycle-face.back {
+  width: 100%;
+  height: var(--lift);
+  transform: rotateX(-90deg);
+  transform-origin: top center;
+}
+
+.cycle-face.front {
+  top: 100%;
+}
+.cycle-face.back {
+  top: 0;
+}
+
+.cycle-face.left,
+.cycle-face.right {
+  width: var(--lift);
+  height: 100%;
+  transform: rotateY(-90deg);
+  transform-origin: left center;
+}
+
+.cycle-face.left {
+  left: 0;
+}
+.cycle-face.right {
+  left: 100%;
+}

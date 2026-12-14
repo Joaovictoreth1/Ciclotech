@@ -6,6 +6,8 @@
     <title>CicloTech OS | Demonstração de logística reversa</title>
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#121e25" />
     <meta
       name="description"
       content="Demonstração local de logística reversa de ativos eletrônicos e indicadores ESG fictícios."
@@ -50,7 +52,7 @@
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section id="hero" class="hero">
         <div class="shell hero-grid">
           <div class="hero-copy">
@@ -68,6 +70,7 @@
                 >Simular coleta <span aria-hidden="true">↗</span></a
               >
               <a href="#ledger" class="action">Consultar código</a>
+              <a href="/guia.html" class="action">Guia de descarte</a>
             </div>
             <p class="demo-note">
               Demonstração local · Use apenas dados fictícios
@@ -79,13 +82,16 @@
                 <span>FIG. 01</span> Ciclo dos eletrônicos
                 <span>ILUSTRAÇÃO</span>
               </figcaption>
-              <img
-                src="/diagram.svg"
-                alt="Diagrama do ciclo dos eletrônicos: entrada, triagem e destino."
-                width="560"
-                height="320"
-                fetchpriority="high"
-              />
+              <div class="cycle-preview" id="cycle-preview" tabindex="-1">
+                <img
+                  id="cycle-diagram"
+                  src="/diagram.svg"
+                  alt="Diagrama do ciclo dos eletrônicos: entrada, triagem e destino."
+                  width="560"
+                  height="320"
+                  fetchpriority="high"
+                />
+              </div>
               <dl class="sample-data">
                 <div>
                   <dt>Mídias de exemplo</dt>
@@ -97,6 +103,22 @@
                 </div>
               </dl>
             </figure>
+            <div class="cycle-tools" id="cycle-tools" hidden>
+              <div class="hero-actions">
+                <button
+                  class="action"
+                  id="cycle-toggle"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  Modelo 3D
+                </button>
+                <button class="action" id="cycle-next" type="button" hidden>
+                  Próxima etapa
+                </button>
+              </div>
+              <p id="cycle-status" role="status">Ilustração estática.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -608,6 +630,14 @@
                         Status:
                         <span class="text-white">Registrado localmente</span>
                       </div>
+                      <button
+                        class="action"
+                        id="print-manifest"
+                        type="button"
+                        hidden
+                      >
+                        Imprimir recibo
+                      </button>
                     </div>
 
                     <div class="p-5 sm:p-10 pb-16 relative">
@@ -876,8 +906,22 @@
           OS</a
         >
         <p>Demonstração de logística reversa</p>
+        <nav aria-label="Recursos da demonstração" class="footer-links">
+          <a href="/guia.html">Guia de descarte</a>
+          <a href="/acessibilidade.html">Acessibilidade</a>
+        </nav>
       </div>
     </footer>
+
+    <article id="print-receipt" aria-labelledby="receipt-title">
+      <p>CICLOTECH OS · DEMONSTRAÇÃO LOCAL</p>
+      <h1 id="receipt-title">Recibo de manifesto fictício</h1>
+      <dl id="receipt-fields"></dl>
+      <p>
+        Não é comprovante de coleta, destinação ou sanitização. Contém somente
+        dados de demonstração.
+      </p>
+    </article>
 
     <!-- Success Modal -->
     <dialog
