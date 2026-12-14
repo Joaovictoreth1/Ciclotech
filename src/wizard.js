@@ -1,5 +1,5 @@
 import { byId, initDialog, showDialog } from "./dom.js";
-import { saveManifest, validateDraft } from "./ledger.js";
+import { formatCep, saveManifest, validateDraft } from "./ledger.js";
 
 /** @param {(reference: string) => void} openTracker */
 export function initWizard(openTracker) {
@@ -107,13 +107,18 @@ export function initWizard(openTracker) {
     advance();
   });
   form.addEventListener("input", clearError);
+  cep.addEventListener("blur", () => {
+    if (/^\d{8}$/.test(cep.value.trim())) {
+      cep.value = formatCep(cep.value);
+    }
+  });
   form
     .querySelectorAll('[data-action="wizard-next"]')
     .forEach((button) => button.addEventListener("click", advance));
   form.querySelectorAll('[data-action="wizard-prev"]').forEach((button) => {
     button.addEventListener("click", () => {
       clearError();
-      step--;
+      step = Math.max(0, step - 1);
       render(true);
     });
   });

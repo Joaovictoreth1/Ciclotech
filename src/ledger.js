@@ -6,6 +6,8 @@ const legacyKey = "ciclotech_os_v10";
 /** @typedef {{name: string, cep: string, items: string[], consent: boolean}} Draft */
 /** @typedef {{reference: string, name: string, cep: string, items: string[], date: string}} Manifest */
 /** @typedef {Pick<Storage, 'getItem' | 'setItem'>} Records */
+/** @typedef {Pick<Storage, 'getItem' | 'key' | 'length'>} ReadableRecords */
+/** @typedef {Pick<Storage, 'getItem' | 'removeItem'>} RemovableRecords */
 
 export const example = Object.freeze({
   reference: "CT-A1B2-C3D4",
@@ -14,6 +16,11 @@ export const example = Object.freeze({
   items: Object.freeze(["Computadores"]),
   date: "01/01/2025",
 });
+
+/** @param {string} value */
+export function formatCep(value) {
+  return value.trim().replace(/^(\d{5})(\d{3})$/, "$1-$2");
+}
 
 /** @param {string} value */
 export function normalizeReference(value) {
@@ -82,7 +89,7 @@ function readManifest(value, reference, legacy) {
     return null;
   }
   const name = record.name.trim();
-  const cep = record.cep.trim().replace(/^(\d{5})(\d{3})$/, "$1-$2");
+  const cep = formatCep(record.cep);
   if (validateDraft({ name, cep, items, consent: true })) return null;
   return { reference, name, cep, items, date: record.date };
 }
@@ -134,7 +141,7 @@ export function saveManifest(
     const manifest = {
       reference,
       name: draft.name.trim(),
-      cep: draft.cep.trim().replace(/^(\d{5})(\d{3})$/, "$1-$2"),
+      cep: formatCep(draft.cep),
       items: [...new Set(draft.items)],
       date: new Intl.DateTimeFormat("pt-BR").format(now),
     };
@@ -142,4 +149,33 @@ export function saveManifest(
     return manifest;
   }
   throw new Error("Não foi possível gerar um código exclusivo.");
+}
+
+/** @param {ReadableRecords} storage @returns {Manifest[]} */
+export function listManifests(storage) {
+  /** @type {Manifest[]} */
+  const manifests = [];
+  for (let index = 0; index < storage.length; index++) {
+    const key = storage.key(index);
+    if (!key || !key.startsWith(prefix)) continue;
+    const reference = normalizeReference(key.slice(prefix.length));
+    if (!reference) continue;
+    const manifest = readManifest(
+      parse(storage.getItem(key)),
+      reference,
+      false,
+    );
+    if (manifest) manifests.push(manifest);
+  }
+  return manifests;
+}
+
+/** @param {RemovableRecords} storage @param {string} value */
+export function removeManifest(storage, value) {
+  const reference = normalizeReference(value);
+  if (!reference || reference === example.reference) return false;
+  const key = prefix + reference;
+  if (storage.getItem(key) === null) return false;
+  storage.removeItem(key);
+  return true;
 }
