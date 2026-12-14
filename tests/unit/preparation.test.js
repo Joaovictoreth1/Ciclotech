@@ -3,12 +3,23 @@ import {
   normalizePreparation,
   preparation,
   preparationStatus,
+  preparationText,
   readPreparation,
   savePreparation,
   storageKey,
 } from "../../src/preparation-model.js";
 
 describe("lista de preparação", () => {
+  it("exporta passos marcados e pendentes em texto na ordem do guia", () => {
+    const steps = [
+      { id: "categoria", label: "Separei os equipamentos." },
+      { id: "aceite", label: "Confirmei o aceite." },
+    ];
+    expect(preparationText(steps, ["aceite", "aceite", "desconhecido"])).toBe(
+      "CicloTech OS — Lista de preparação\n1 de 5 passos marcados.\n\n[ ] Separei os equipamentos.\n[x] Confirmei o aceite.\n",
+    );
+  });
+
   it("ignora valores desconhecidos, duplicados e não textuais", () => {
     expect(
       normalizePreparation([

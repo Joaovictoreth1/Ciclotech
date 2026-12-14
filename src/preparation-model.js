@@ -38,3 +38,15 @@ export function preparationStatus(selected) {
   const count = normalizePreparation(selected).length;
   return `${count} de ${preparation.length} passos marcados.`;
 }
+
+/** @param {{id: string, label: string}[]} steps @param {string[]} selected */
+export function preparationText(steps, selected) {
+  const marked = new Set(normalizePreparation(selected));
+  return [
+    "CicloTech OS — Lista de preparação",
+    preparationStatus(selected),
+    "",
+    ...steps.map(({ id, label }) => `[${marked.has(id) ? "x" : " "}] ${label}`),
+    "",
+  ].join("\n");
+}

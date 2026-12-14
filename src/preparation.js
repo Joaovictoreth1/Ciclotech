@@ -2,6 +2,7 @@ import { byId } from "./dom.js";
 import {
   normalizePreparation,
   preparationStatus,
+  preparationText,
   readPreparation,
   savePreparation,
   storageKey,
@@ -10,6 +11,7 @@ import {
 const form = byId("preparation-form", HTMLFormElement);
 const status = byId("preparation-status", HTMLElement);
 const reset = byId("preparation-reset", HTMLButtonElement);
+const download = byId("preparation-download", HTMLButtonElement);
 const checks = [...form.querySelectorAll('input[type="checkbox"]')].filter(
   (input) => input instanceof HTMLInputElement,
 );
@@ -48,6 +50,22 @@ form.addEventListener("change", () => {
 });
 
 form.addEventListener("submit", (event) => event.preventDefault());
+download.addEventListener("click", () => {
+  const steps = checks.map((check) => ({
+    id: check.value,
+    label: check.labels?.[0]?.textContent.trim().replace(/\s+/g, " ") ?? "",
+  }));
+  const file = new Blob([preparationText(steps, selected)], {
+    type: "text/plain;charset=utf-8",
+  });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ciclotech-lista-de-preparacao.txt";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
 reset.addEventListener("click", () => {
   if (!selected.length) return;
   selected = [];

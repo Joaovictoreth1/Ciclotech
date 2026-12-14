@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 const path = "/guia.html#preparacao";
 
@@ -102,4 +103,22 @@ test("permite completar a preparação sem conexão", async ({
   await expect(
     page.getByText("O mapa da demonstração", { exact: false }),
   ).toBeVisible();
+});
+
+test("baixa a lista em texto com as marcas atuais por teclado", async ({
+  page,
+}) => {
+  await page.goto(path);
+  const { checks, form } = checklist(page);
+  await checks.first().check();
+  const download = page.waitForEvent("download");
+  await form
+    .getByRole("button", { name: "Baixar lista (.txt)" })
+    .press("Enter");
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("ciclotech-lista-de-preparacao.txt");
+  const contents = await readFile(await file.path(), "utf8");
+  expect(contents).toContain("1 de 5 passos marcados.");
+  expect(contents).toContain("[x] Separei os equipamentos por categoria.");
+  expect(contents).toContain("[ ] Confirmei autorização");
 });
