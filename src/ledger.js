@@ -169,3 +169,13 @@ export function listManifests(storage) {
   }
   return manifests;
 }
+
+/** @param {RemovableRecords} storage @param {string} value */
+export function removeManifest(storage, value) {
+  const reference = normalizeReference(value);
+  if (!reference || reference === example.reference) return false;
+  const key = prefix + reference;
+  if (storage.getItem(key) === null) return false;
+  storage.removeItem(key);
+  return true;
+}
