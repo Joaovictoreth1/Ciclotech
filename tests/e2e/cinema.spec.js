@@ -226,7 +226,20 @@ test("reabre a demonstração e o guia offline sem pré-carregar o modelo ou gr�
   page,
   context,
 }) => {
+  const devtools = await context.newCDPSession(page);
   await page.goto("/");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+    "href",
+    "/manifest.webmanifest",
+  );
+  const manifest = await devtools.send("Page.getAppManifest");
+  expect(new URL(manifest.url).pathname).toBe("/manifest.webmanifest");
+  expect(manifest.errors).toEqual([]);
+  expect(JSON.parse(manifest.data)).toMatchObject({
+    start_url: "/",
+    display: "standalone",
+  });
+  await devtools.detach();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
