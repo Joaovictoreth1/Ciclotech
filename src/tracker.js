@@ -1,7 +1,9 @@
 import { byId } from "./dom.js";
 import { findManifest, normalizeReference } from "./ledger.js";
+import { initReceipt } from "./receipt.js";
 
 export function initTracker() {
+  const setReceipt = initReceipt();
   const input = byId("hash-input", HTMLInputElement);
   const form = byId("tracker-form", HTMLFormElement);
   const status = byId("tracker-status", HTMLElement);
@@ -16,6 +18,7 @@ export function initTracker() {
   };
 
   function search() {
+    setReceipt(null);
     output.hidden = true;
     empty.hidden = false;
     input.removeAttribute("aria-invalid");
@@ -35,8 +38,11 @@ export function initTracker() {
       fields.reference.textContent = result.reference;
       fields.name.textContent = result.name;
       fields.cep.textContent = result.cep;
-      fields.items.textContent = result.items.join(", ");
+      fields.items.textContent = result.items
+        .map((item) => (item === "Mobile" ? "Dispositivos móveis" : item))
+        .join(", ");
       fields.date.textContent = result.date;
+      setReceipt(result);
       empty.hidden = true;
       output.hidden = false;
       status.textContent = "Manifesto de demonstração encontrado.";

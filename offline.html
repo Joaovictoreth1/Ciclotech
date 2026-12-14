@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121e25" />
+    <meta
+      name="description"
+      content="A página que você tentou abrir não está disponível sem conexão. Após a primeira visita, a demonstração e o guia podem ser reabertos neste navegador."
+    />
+    <title>Você está offline | CicloTech OS</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/src/reading.css" />
+  </head>
+  <body>
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-black focus:p-3"
+      href="#conteudo"
+      >Ir para o conteúdo</a
+    >
+    <header class="reader-head">
+      <a class="site-brand" href="/"
+        ><img src="/favicon.svg" width="36" height="36" alt="" /> CicloTech
+        <small>OS</small></a
+      >
+      <nav aria-label="Guia da demonstração">
+        <a href="/guia.html">Guia de descarte</a>
+        <a href="/acessibilidade.html">Acessibilidade</a>
+      </nav>
+    </header>
+    <main class="reader-body" id="conteudo" tabindex="-1">
+      <div class="reader-intro">
+        <p class="index-label">Rede / Sem conexão</p>
+        <h1>Você está offline</h1>
+        <p>
+          A página que você tentou abrir não está disponível sem conexão. Após a
+          primeira visita, a demonstração e o guia podem ser reabertos neste
+          navegador.
+        </p>
+      </div>
+      <div class="reader-links">
+        <a class="action action-primary" href="/">Abrir demonstração local</a
+        ><a class="action" href="/guia.html">Ler o guia</a>
+      </div>
+    </main>
+    <footer class="reader-foot">
+      <a href="/">Voltar à demonstração</a>
+      <p>CicloTech OS · Conteúdo ilustrativo</p>
+    </footer>
+    <script type="module" src="/src/register-offline.js"></script>
+  </body>
+</html>

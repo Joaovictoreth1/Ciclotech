@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 20V0h20" fill="none" stroke="#344851" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m0 0 10 5-10 5 3-5z" fill="#ffad78"/>
+    </marker>
+  </defs>
+  <path fill="#172731" d="M0 0h560v320H0z"/>
+  <path fill="url(#grid)" d="M0 0h560v320H0z"/>
+  <g fill="none" stroke="#ffad78" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M180 86h49q13 0 13 13v34"/>
+    <path d="M381 140V99q0-13 13-13h38"/>
+    <path d="M467 131v86q0 30-30 30H125q-28 0-28-28V126"/>
+  </g>
+  <g fill="#233842" stroke="#a8dbe1" stroke-width="2">
+    <path d="m65 66 50-26 64 31-49 28z"/>
+    <path d="m65 66 65 33v24L65 90zm65 33 49-28v24l-49 28z"/>
+    <path d="m203 163 96-52 101 49-94 55z"/>
+    <path d="m203 163 103 52v17l-103-52zm103 52 94-55v17l-94 55z"/>
+    <path d="m282 156 30-17 37 18-30 18z" fill="#a8dbe1"/>
+    <path d="m251 164 15-8 50 24-14 8z"/>
+    <path d="m431 72 43-23 49 24-42 24z"/>
+    <path d="m431 72 50 25v27l-50-25zm50 25 42-24v26l-42 25z"/>
+    <path d="m445 65 49 25m-36-32 49 24"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#eef5f4" text-anchor="middle">
+    <text x="120" y="147">ENTRADA</text>
+    <text x="302" y="282">TRIAGEM</text>
+    <text x="479" y="147">DESTINO</text>
+  </g>
+</svg>

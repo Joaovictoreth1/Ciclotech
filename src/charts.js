@@ -31,10 +31,10 @@ export function renderCharts() {
   const context = line.getContext("2d");
   if (!context) throw new Error("Canvas indisponível");
   const gradient = context.createLinearGradient(0, 0, 0, 400);
-  gradient.addColorStop(0, "rgba(0, 255, 163, 0.3)");
-  gradient.addColorStop(1, "rgba(0, 255, 163, 0)");
-  Chart.defaults.color = "#a1a1aa";
-  Chart.defaults.font.family = "Inter, sans-serif";
+  gradient.addColorStop(0, "rgba(255, 173, 120, 0.36)");
+  gradient.addColorStop(1, "rgba(255, 173, 120, 0)");
+  Chart.defaults.color = "#b9cbd0";
+  Chart.defaults.font.family = "system-ui, sans-serif";
   const timeline = new Chart(line, {
     type: "line",
     data: {
@@ -42,7 +42,7 @@ export function renderCharts() {
       datasets: [
         {
           data: [320, 450, 410, 680, 850, 750],
-          borderColor: "#00ffa3",
+          borderColor: "#ffad78",
           backgroundColor: gradient,
           fill: true,
           tension: 0.4,
@@ -61,12 +61,12 @@ export function renderCharts() {
     const media = new Chart(byId("chart-doughnut", HTMLCanvasElement), {
       type: "doughnut",
       data: {
-        labels: ["Computação", "Mobile", "Infraestrutura"],
+        labels: ["Computação", "Dispositivos móveis", "Infraestrutura"],
         datasets: [
           {
             data: [55, 25, 20],
-            backgroundColor: ["#00ffa3", "#00e5ff", "#064e3b"],
-            borderColor: "#000",
+            backgroundColor: ["#ffad78", "#a8dbe1", "#607d91"],
+            borderColor: "#121e25",
           },
         ],
       },

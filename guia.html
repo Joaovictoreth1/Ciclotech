@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121e25" />
+    <meta
+      name="description"
+      content="Identifique a categoria do eletrônico antes de preencher a demonstração. O guia não confirma o aceite de dispositivos em pontos reais."
+    />
+    <title>Guia de descarte | CicloTech OS</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/src/reading.css" />
+  </head>
+  <body>
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-black focus:p-3"
+      href="#conteudo"
+      >Ir para o conteúdo</a
+    >
+    <header class="reader-head">
+      <a class="site-brand" href="/"
+        ><img src="/favicon.svg" width="36" height="36" alt="" /> CicloTech
+        <small>OS</small></a
+      >
+      <nav aria-label="Guia da demonstração">
+        <a href="/guia.html" aria-current="page">Guia de descarte</a>
+        <a href="/acessibilidade.html">Acessibilidade</a>
+      </nav>
+    </header>
+    <main class="reader-body" id="conteudo" tabindex="-1">
+      <div class="reader-intro">
+        <p class="index-label">01 / Inventário de referência</p>
+        <h1>Guia de descarte</h1>
+        <p>
+          Identifique a categoria do eletrônico antes de preencher a
+          demonstração. O guia não confirma o aceite de dispositivos em pontos
+          reais.
+        </p>
+      </div>
+      <nav class="reader-links" aria-label="Categorias">
+        <a href="#computadores">Computação</a>
+        <a href="#moveis">Dispositivos móveis</a>
+        <a href="#infraestrutura">Infraestrutura</a>
+        <a href="#preparacao">Lista de preparação</a>
+      </nav>
+      <div class="reader-group">
+        <article class="reader-card" id="computadores">
+          <p class="index-label">01 / Computadores</p>
+          <h2>Computação</h2>
+          <p>
+            Computadores de mesa e notebooks pertencem à categoria Computação no
+            inventário.
+          </p>
+          <details>
+            <summary>Antes de simular</summary>
+            <p>
+              Para equipamentos de uso real, verifique se há arquivos que
+              precisam de cópia e consulte a orientação do fabricante sobre
+              dados armazenados. O manifesto não apaga arquivos.
+            </p>
+          </details>
+        </article>
+        <article class="reader-card" id="moveis">
+          <p class="index-label">02 / Mobile</p>
+          <h2>Dispositivos móveis</h2>
+          <p>
+            Escolha esta categoria para celulares e tablets. A referência de
+            exemplo pode reunir mais de uma categoria.
+          </p>
+          <details>
+            <summary>Antes de simular</summary>
+            <p>
+              Para descarte real, pergunte ao ponto de entrega como ele recebe o
+              aparelho e os acessórios. A categoria exibida na demo não
+              estabelece condições de recebimento.
+            </p>
+          </details>
+        </article>
+        <article class="reader-card" id="infraestrutura">
+          <p class="index-label">03 / Infraestrutura</p>
+          <h2>Infraestrutura</h2>
+          <p>
+            Servidores e switches são exemplos desta categoria no inventário.
+          </p>
+          <details>
+            <summary>Antes de simular</summary>
+            <p>
+              Se o equipamento pertencer a uma organização, consulte o
+              responsável pelo inventário antes de retirá-lo de uso. Não informe
+              endereços de rede nem identificadores de equipamentos na demo.
+            </p>
+          </details>
+        </article>
+      </div>
+      <p class="reader-note">
+        O mapa da demonstração é ilustrativo e não indica pontos de entrega
+        confirmados. Para descarte real, consulte as orientações locais e
+        confirme o aceite com o ponto de entrega.
+      </p>
+      <div
+        class="reader-preparation"
+        id="preparacao"
+        aria-labelledby="preparation-title"
+      >
+        <p class="index-label">04 / Preparação</p>
+        <h2 id="preparation-title">Lista de preparação</h2>
+        <p>
+          Revise estes passos antes de separar equipamentos para descarte. As
+          marcas ficam neste navegador; não são enviadas nem alteram o
+          manifesto.
+        </p>
+        <noscript
+          ><p>Sem JavaScript, use a lista abaixo como referência.</p>
+          <ul>
+            <li>Separe os equipamentos por categoria.</li>
+            <li>Confirme autorização para retirar equipamentos de uso.</li>
+            <li>Revise os arquivos e as orientações de tratamento de dados.</li>
+            <li>Consulte os tipos de equipamentos e acessórios aceitos.</li>
+            <li>Confirme como o ponto de entrega recebe os equipamentos.</li>
+          </ul>
+        </noscript>
+        <form id="preparation-form" aria-labelledby="preparation-title" hidden>
+          <fieldset>
+            <legend>Marque os passos já revisados</legend>
+            <label
+              ><input type="checkbox" value="categoria" />Separei os
+              equipamentos por categoria.</label
+            >
+            <label
+              ><input type="checkbox" value="autorizacao" />Confirmei
+              autorização para retirar os equipamentos de uso.</label
+            >
+            <label
+              ><input type="checkbox" value="arquivos" />Revisei os arquivos e
+              as orientações de tratamento de dados.</label
+            >
+            <label
+              ><input type="checkbox" value="aceite" />Consultei quais
+              equipamentos e acessórios são aceitos.</label
+            >
+            <label
+              ><input type="checkbox" value="entrega" />Confirmei como o ponto
+              de entrega recebe os equipamentos.</label
+            >
+          </fieldset>
+          <div class="preparation-actions">
+            <p id="preparation-status" role="status"></p>
+            <button type="button" class="action" id="preparation-download">
+              Baixar lista (.txt)
+            </button>
+            <button type="button" class="action" id="preparation-reset">
+              Desmarcar todos
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="reader-links">
+        <a class="action action-primary" href="/#manifesto"
+          >Abrir manifesto fictício</a
+        ><a class="action" href="/#nodes">Ver o mapa ilustrativo</a>
+      </div>
+    </main>
+    <footer class="reader-foot">
+      <a href="/">Voltar à demonstração</a>
+      <p>CicloTech OS · Conteúdo ilustrativo</p>
+    </footer>
+    <script type="module" src="/src/register-offline.js"></script>
+    <script type="module" src="/src/preparation.js"></script>
+  </body>
+</html>
