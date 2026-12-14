@@ -3,7 +3,10 @@ import {
   categories,
   example,
   findManifest,
+  formatCep,
+  listManifests,
   normalizeReference,
+  removeManifest,
   saveManifest,
   validateDraft,
 } from "../../src/ledger.js";
@@ -22,8 +25,13 @@ const legacyKey = "ciclotech_os_v10";
 function storage(initial = []) {
   const values = new Map(initial);
   return {
+    get length() {
+      return values.size;
+    },
+    key: (index) => Array.from(values.keys())[index] ?? null,
     getItem: (key) => values.get(key) ?? null,
     setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
   };
 }
 
@@ -188,5 +196,30 @@ describe("persistência local", () => {
     const disk = storage();
     saveManifest(disk, draft, () => reference, new Date(2024, 1, 29, 12));
     expect(findManifest(disk, reference)?.date).toBe("29/02/2024");
+  });
+
+  it("formata CEPs com 8 dígitos e preserva entradas já formatadas", () => {
+    expect(formatCep(" 01310100 ")).toBe("01310-100");
+    expect(formatCep("01310-100")).toBe("01310-100");
+  });
+
+  it("lista apenas manifestos válidos ignorando chaves corrompidas ou externas", () => {
+    const disk = storage([
+      ["outra:chave", "valor"],
+      [prefix + "invalido", "{}"],
+      [prefix + "CT-DEAD-BEEF", "json-corrompido"],
+    ]);
+    const saved = saveManifest(disk, draft, () => reference, date);
+    expect(listManifests(disk)).toEqual([saved]);
+  });
+
+  it("remove manifestos armazenados e protege o código de exemplo", () => {
+    const disk = storage();
+    saveManifest(disk, draft, () => reference, date);
+    expect(removeManifest(disk, example.reference)).toBe(false);
+    expect(removeManifest(disk, "invalido")).toBe(false);
+    expect(removeManifest(disk, "ct-1234-5678")).toBe(true);
+    expect(findManifest(disk, reference)).toBeNull();
+    expect(removeManifest(disk, reference)).toBe(false);
   });
 });
