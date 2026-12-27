@@ -113,6 +113,27 @@ describe("persistência local", () => {
     );
   });
 
+  it("não sobrescreve um manifesto legado quando há colisão de código", () => {
+    const previous = JSON.stringify([
+      {
+        hash: reference,
+        name: "Empresa legada",
+        cep: "01310100",
+        items: "Mobile",
+        date: "23/01/2025",
+      },
+    ]);
+    const disk = storage([[legacyKey, previous]]);
+    const candidate = "CT-2020-3333";
+    const codes = [reference, candidate];
+
+    expect(saveManifest(disk, draft, () => codes.shift()).reference).toBe(
+      candidate,
+    );
+    expect(disk.getItem(legacyKey)).toBe(previous);
+    expect(disk.getItem(prefix + reference)).toBeNull();
+  });
+
   it("propaga bloqueio ou falha de gravação sem anunciar sucesso", () => {
     const disk = storage();
     const blocked = {
