@@ -91,6 +91,27 @@ describe("persistência local", () => {
     expect(disk.getItem(prefix + example.reference)).toBeNull();
   });
 
+  it("prioriza o manifesto atual sobre um legado com o mesmo código", () => {
+    const old = {
+      hash: reference,
+      name: "Empresa legada",
+      cep: "01310100",
+      items: "Mobile",
+      date: "23/01/2025",
+    };
+    const current = {
+      ...old,
+      reference,
+      name: "Empresa atual",
+      items: ["Mobile"],
+    };
+    const disk = storage([
+      [legacyKey, JSON.stringify([old])],
+      [prefix + reference, JSON.stringify(current)],
+    ]);
+    expect(findManifest(disk, reference)?.name).toBe("Empresa atual");
+  });
+
   it("lê um manifesto datado de 29 de fevereiro em ano bissexto", () => {
     const manifest = {
       reference,
