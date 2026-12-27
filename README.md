@@ -43,6 +43,9 @@ npm run test:e2e
 
 Vitest verifica validação, referências, colisões, armazenamento indisponível e leitura de registros legados. O mínimo é de 90% para funções, instruções, linhas e ramos do módulo de regras e persistência. Playwright usa o build de produção em Chromium desktop e com emulação de celular; ele substitui a resposta do mapa para não depender da rede externa e executa com a política de segurança de produção. Em Linux, se faltarem dependências do Chromium, use `npx playwright install --with-deps chromium`. O GitHub Actions executa essas verificações em pushes e pull requests.
 
+Para isolar os testes das regras de manifesto, rode
+`npx vitest run tests/unit/ledger.test.js`. Eles não exigem navegador nem mapa.
+
 ## Publicar
 
 O repositório não publica automaticamente. No Netlify, conecte o repositório, configure `main` como branch de produção e use a raiz como diretório base. `netlify.toml` define Node.js 24, `npm run build` e a publicação de `dist/`. Não publique a raiz do repositório nem ative otimizações que injetem scripts na página.
