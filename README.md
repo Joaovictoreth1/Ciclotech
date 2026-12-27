@@ -50,6 +50,11 @@ Vitest verifica validação, referências, colisões, armazenamento indisponíve
 Para isolar os testes das regras de manifesto, rode
 `npx vitest run tests/unit/ledger.test.js`. Eles não exigem navegador nem mapa.
 
+Para conferir o artefato de produção antes de publicar, rode `npm run build`
+e depois `npm run preview`. Abra a URL exibida e consulte o código de exemplo
+`CT-A1B2-C3D4`; manifestos do servidor de desenvolvimento podem estar em outra
+origem e não aparecer no preview.
+
 ## Publicar
 
 O repositório não publica automaticamente. No Netlify, conecte o repositório, configure `main` como branch de produção e use a raiz como diretório base. `netlify.toml` define Node.js 24, `npm run build` e a publicação de `dist/`. Não publique a raiz do repositório nem ative otimizações que injetem scripts na página.
