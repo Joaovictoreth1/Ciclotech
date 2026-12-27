@@ -86,6 +86,18 @@ describe("persistência local", () => {
     expect(disk.getItem(prefix + example.reference)).toBeNull();
   });
 
+  it("lê um manifesto datado de 29 de fevereiro em ano bissexto", () => {
+    const manifest = {
+      reference,
+      name: "Empresa Fictícia",
+      cep: "01310-100",
+      items: ["Mobile"],
+      date: "29/02/2024",
+    };
+    const disk = storage([[prefix + reference, JSON.stringify(manifest)]]);
+    expect(findManifest(disk, reference)).toEqual(manifest);
+  });
+
   it("preserva registros independentes e tenta novamente em colisões", () => {
     const disk = storage();
     const first = saveManifest(disk, draft, () => reference);
