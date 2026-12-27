@@ -16,6 +16,10 @@ npm run dev
 
 Abra o endereço informado pelo Vite. Para experimentar sem preencher o formulário, use `CT-A1B2-C3D4` em **Consulta de manifesto**.
 
+Se um código salvo não for encontrado, confira se está usando o mesmo
+perfil, endereço e porta em que o manifesto foi criado. Abrir pelo Vite
+em outra porta ou pela demo publicada usa outro armazenamento.
+
 ## Arquitetura e dados
 
 - `index.html` contém os componentes da página. Vite compila Tailwind CSS e entrega JS, CSS, ícones e fontes locais com nomes baseados em conteúdo. O Chart.js é carregado apenas quando o painel ESG é aberto.
