@@ -46,6 +46,11 @@ describe("validação do manifesto", () => {
     expect(validateDraft({ ...draft, ...override })).toBe(issue);
   });
 
+  it("mede o comprimento do nome após remover espaços externos", () => {
+    expect(validateDraft({ ...draft, name: " X " })).toBe("name");
+    expect(validateDraft({ ...draft, name: ` ${"a".repeat(80)} ` })).toBeNull();
+  });
+
   it("aceita as categorias oficiais e normaliza o CEP no registro", () => {
     expect(
       validateDraft({ ...draft, cep: "01310-100", items: categories }),
