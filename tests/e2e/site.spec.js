@@ -269,6 +269,21 @@ test("usa os cabeçalhos de produção e carrega gráficos sob demanda", async (
   expect(faults).toEqual([]);
 });
 
+test("avisa quando o módulo de gráficos não pode ser carregado", async ({
+  page,
+}) => {
+  await page.route("**/assets/charts-*.js", (route) => route.abort());
+  await page.goto("/");
+  const open = page.getByRole("button", { name: "Abrir painel ESG" });
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "Painel ESG" });
+  await expect(dialog.getByRole("status")).toHaveText(
+    "Os gráficos não puderam ser carregados.",
+  );
+  await dialog.getByRole("button", { name: "Fechar painel ESG" }).click();
+  await expect(open).toBeFocused();
+});
+
 test("closing the ESG panel on its backdrop requires pressing there", async ({
   page,
 }) => {
